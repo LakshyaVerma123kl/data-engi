@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Engineering Dashboard</title>
+    <!-- Tailwind CSS for functional, clean layout -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .card { background-color: white; border-radius: 0.5rem; padding: 1.5rem; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1); }
+        .loading { display: none; text-align: center; padding: 2rem; color: #6b7280; }
+        .error { display: none; color: #ef4444; background: #fee2e2; padding: 1rem; border-radius: 0.5rem; text-align: center; margin-bottom: 1rem; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">Analytics Dashboard</h1>
+            <p class="text-gray-500">Real-time data visualization</p>
+        </header>
+
+        <div id="global-error" class="error"></div>
+        <div id="global-loading" class="loading">Loading dashboard data... Please wait.</div>
+
+        <div id="dashboard-content" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 hidden">
+            
+            <!-- Revenue Trend Chart -->
+            <div class="card col-span-1 md:col-span-2 lg:col-span-3">
+                <div class="flex justify-between items-center mb-4 flex-wrap">
+                    <h2 class="text-xl font-semibold">Monthly Revenue Trend</h2>
+                    <div class="flex gap-2 items-center mt-2 md:mt-0">
+                        <label class="text-sm text-gray-600">Filter Date:</label>
+                        <input type="month" id="date-start" class="border rounded px-2 py-1 text-sm">
+                        <span>to</span>
+                        <input type="month" id="date-end" class="border rounded px-2 py-1 text-sm">
+                        <button id="apply-date-filter" class="bg-blue-600 text-white px-3 py-1 rounded text-sm hover:bg-blue-700">Apply</button>
+                    </div>
+                </div>
+                <div class="relative h-72">
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Region Summary Cards -->
+            <div class="card col-span-1 md:col-span-2 lg:col-span-3">
+                 <h2 class="text-xl font-semibold mb-4">Regional Summary</h2>
+                 <div id="region-container" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                     <!-- Populated by JS -->
+                 </div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="card col-span-1 md:col-span-1 lg:col-span-1 flex flex-col items-center">
+                <h2 class="text-xl font-semibold mb-4 w-full">Category Performance</h2>
+                <div class="relative w-full max-w-[250px] aspect-square">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Customers Table -->
+            <div class="card col-span-1 md:col-span-1 lg:col-span-2 overflow-x-auto">
+                <div class="flex justify-between items-center mb-4 flex-wrap gap-2">
+                    <h2 class="text-xl font-semibold">Top Customers</h2>
+                    <input type="text" id="customer-search" placeholder="Search customer..." class="border rounded px-3 py-1 text-sm">
+                </div>
+                <table class="min-w-full text-left text-sm whitespace-nowrap">
+                    <thead class="uppercase tracking-wider border-b-2 text-gray-600">
+                        <tr>
+                            <th class="px-3 py-2">Name</th>
+                            <th class="px-3 py-2 cursor-pointer" id="sort-region">Region ↕</th>
+                            <th class="px-3 py-2 cursor-pointer" id="sort-spend">Total Spend ↕</th>
+                            <th class="px-3 py-2 text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="customers-table-body" class="divide-y">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
